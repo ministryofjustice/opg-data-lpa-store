@@ -10,7 +10,7 @@ RUN npm ci --ignore-scripts
 
 FROM python:3.14-alpine3.23@sha256:2fc6f06143be3b5ea0f7d8977773a22b398dc9a3641bb7b75940f98e9767631e
 
-RUN apk upgrade libcrypto3 libuuid musl musl-utils zlib \
+RUN apk upgrade busybox \
   && apk del .python-rundeps
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff /uv /uvx /bin/
